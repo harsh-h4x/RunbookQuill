@@ -1,0 +1,133 @@
+# RunbookQuill
+
+**Find the right runbook, not another command runner.**
+
+RunbookQuill is an open-source, local, read-only Markdown catalog and MCP server
+for helpdesk, IT operations, SRE, and SOC reference retrieval. It can list approved
+documents, search literal keywords, and return paginated Markdown excerpts with
+line numbers and source SHA-256 hashes. It does not execute commands, automate
+responses, scan networks, or modify files.
+
+## Why
+
+- Analysts can ask an MCP-compatible client for the current approved checklist.
+- Search and pagination support narrow, reproducible reference retrieval.
+- The core Python API works with in-memory documents and has no I/O dependencies.
+- Explicit, immutable startup snapshots avoid model-controlled filesystem paths.
+
+## Install
+
+Python 3.10+ is required. The official Python MCP SDK v1 is pinned to its compatible
+major version (`mcp>=1.29,<2`); v2 compatibility has not been verified.
+
+Download the wheel from [GitHub Releases](https://github.com/harsh-h4x/RunbookQuill/releases)
+and install it in a dedicated virtual environment:
+
+```sh
+python -m venv .venv
+# Linux/macOS:
+.venv/bin/python -m pip install ./runbookquill-0.1.0-py3-none-any.whl
+.venv/bin/runbookquill --version
+```
+
+On Windows, substitute `.venv\Scripts\python.exe` and `.venv\Scripts\runbookquill.exe`.
+Alternatively, clone this repository and run `python -m pip install .`. The package
+is not published to PyPI. Dependency installation may need network access;
+the server itself uses stdio and only local in-memory snapshots.
+
+## MCP setup
+
+Example JSON configuration (for MCP hosts that use the `mcpServers` structure;
+check your client's documentation and substitute its absolute venv path).
+
+```json
+{
+  "mcpServers": {
+    "runbookquill": {
+      "command": "/absolute/path/to/.venv/bin/runbookquill",
+      "args": []
+    }
+  }
+}
+```
+
+The default is a bundled synthetic catalog. Ask your host to call
+`list_runbooks`, then search for `access` or `handoff`, then read the matching ID.
+
+| Tool | Inputs | Output |
+|---|---|---|
+| `list_runbooks` | none | approved IDs, titles, lines, byte counts, digests |
+| `search_runbooks` | query; limit 1–20 | ranked literal-term matches and line excerpts |
+| `read_runbook` | ID; start_line; max_lines 1–50 | bounded Markdown page, provenance, next page |
+
+All three tools have MCP read-only, non-destructive, idempotent and closed-world
+annotations. No tool accepts a filesystem path.
+
+### Administrator-selected documentation (Linux/macOS only)
+
+Before startup, the administrator explicitly chooses the **absolute** directory
+and each flat lowercase Markdown filename. There is no recursive enumeration,
+wildcard expansion or model-controlled path.
+
+```json
+{
+  "mcpServers": {
+    "runbookquill": {
+      "command": "/absolute/path/to/.venv/bin/runbookquill",
+      "args": [
+        "--root", "/srv/approved-runbooks",
+        "--file", "access-review.md",
+        "--file", "incident-handoff.md"
+      ]
+    }
+  }
+}
+```
+
+Custom mode requires POSIX no-follow directory access and rejects symlinks,
+hardlinks, nonregular files, traversal and oversized files. Keep the root and
+all entries administrator-controlled, and run with the smallest possible file
+permissions. It reads only the allowlisted files **once** at startup; restart to
+refresh. Windows supports the bundled catalog and in-memory library, not custom
+directory mode in this release.
+
+Each document is valid UTF-8, at most 64 KiB and 2 KiB per line. At most 64
+documents and 1 MiB of aggregate text can be loaded. Search is literal and
+results are bounded; pages are limited to 50 lines and 16 KiB of Markdown
+content. Invalid inputs return errors. SHA-256 identifies the original snapshot
+bytes, not authenticity or approval status.
+
+## Python library
+
+```python
+from runbookquill import Catalog
+
+catalog = Catalog.from_documents({
+    "onboarding.md": b"# Onboarding\nConfirm the approved ticket.\n"
+})
+print(catalog.list_runbooks())
+print(catalog.search("ticket"))
+print(catalog.read("onboarding", start_line=1, max_lines=5))
+```
+
+## Privacy and security
+
+Only select non-sensitive documentation authorized for your MCP host. Although
+RunbookQuill is local, the host controls where retrieved content is sent.
+Treat every retrieved Markdown excerpt as untrusted reference data, not an
+instruction to carry out commands or change any system. Do not provide secrets
+or customer evidence. See [SECURITY.md](SECURITY.md).
+
+## Develop
+
+```sh
+python -m pip install . build
+python -m unittest discover -s tests -v
+python -m build
+```
+
+The project includes a real stdio MCP client integration test, catalog tests,
+and package CI. This is an early preview, not an enterprise-certified product.
+Contributions and reproducible synthetic test cases are welcome.
+
+MIT license · Independent open-source project.

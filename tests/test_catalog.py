@@ -35,7 +35,7 @@ class LibraryTests(unittest.TestCase):
 
     def test_demo(self):
         c = Catalog.demo()
-        self.assertEqual(len(c.list_runbooks()), 3)
+        self.assertEqual(len(c.list_runbooks()), 4)
         self.assertEqual(c.search("handoff")[0]["id"], "incident-handoff")
 
     def test_literal_casefold_and_determinism(self):

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "runbookquill": {
+      "command": "C:\\Users\\Example\\runbookquill-demo\\.venv\\Scripts\\runbookquill.exe",
+      "args": []
+    }
+  }
+}

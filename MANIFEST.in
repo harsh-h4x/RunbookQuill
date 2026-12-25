@@ -1,5 +1,7 @@
 include LICENSE README.md SECURITY.md CONTRIBUTING.md CHANGELOG.md
-recursive-include assets *.svg
+recursive-include assets *.svg *.png *.gif
 recursive-include docs *.md
 recursive-include src/runbookquill/data *.md
 recursive-include tests *.py
+
+recursive-include examples *.py *.json

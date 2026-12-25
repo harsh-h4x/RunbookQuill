@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Community discussions
+    url: https://github.com/harsh-h4x/RunbookQuill/discussions
+    about: Ask setup and usage questions
+  - name: Security policy
+    url: https://github.com/harsh-h4x/RunbookQuill/security/policy
+    about: Review privately reporting suspected security vulnerabilities

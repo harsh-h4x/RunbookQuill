@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest an improvement to read-only documentation retrieval
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem and proposed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Safety and compatibility constraints
+      description: How will this stay read-only, local, bounded, and explicit about authorized inputs?
+    validations:
+      required: true

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 250" role="img" aria-labelledby="title description">
+<title id="title">RunbookQuill</title><desc id="description">Read-only Markdown retrieval and section navigation via MCP</desc>
+<rect width="1100" height="250" rx="25" fill="#0f2530"/>
+<rect x="38" y="35" width="180" height="180" rx="25" fill="#153946"/>
+<g transform="translate(55 51) scale(1.12)">
+<rect x="23" y="21" width="64" height="86" rx="8" fill="#e4f3ec"/>
+<path d="M36 40h29M36 54h23M36 68h19M36 82h17" fill="none" stroke="#166b67" stroke-width="5" stroke-linecap="round"/>
+<path d="M59 99L87 52M71 78Q72 40 112 27Q106 65 71 78Z" fill="#48d7ae" stroke="#153946" stroke-width="5" stroke-linejoin="round"/>
+<path d="M73 76L98 46" stroke="#153946" stroke-width="3" stroke-linecap="round"/>
+</g>
+<text x="253" y="107" fill="#ecfff7" font-family="system-ui, sans-serif" font-size="57" font-weight="700">RunbookQuill</text>
+<text x="255" y="152" fill="#9bdacb" font-family="system-ui, sans-serif" font-size="25">Find the right runbook, not another command runner.</text>
+<g font-family="system-ui, sans-serif" font-size="18" font-weight="600">
+<rect x="254" y="176" width="137" height="34" rx="17" fill="#206758"/><text x="274" y="199" fill="#effff9">READ ONLY</text>
+<rect x="405" y="176" width="129" height="34" rx="17" fill="#206758"/><text x="426" y="199" fill="#effff9">LOCAL MCP</text>
+<rect x="548" y="176" width="207" height="34" rx="17" fill="#206758"/><text x="567" y="199" fill="#effff9">SECTION OUTLINES</text>
+</g>
+</svg>

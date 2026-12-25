@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+<title id="title">RunbookQuill mark: page outline and quill</title>
+<rect width="128" height="128" rx="24" fill="#0f2530"/>
+<rect x="23" y="21" width="64" height="86" rx="8" fill="#e4f3ec"/>
+<path d="M36 40h29M36 54h23M36 68h19M36 82h17" fill="none" stroke="#166b67" stroke-width="5" stroke-linecap="round"/>
+<path d="M59 99L87 52M71 78Q72 40 112 27Q106 65 71 78Z" fill="#48d7ae" stroke="#0f2530" stroke-width="5" stroke-linejoin="round"/>
+<path d="M73 76L98 46" stroke="#0f2530" stroke-width="3" stroke-linecap="round"/>
+</svg>

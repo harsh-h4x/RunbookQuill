@@ -14,7 +14,7 @@ class ProtocolTest(unittest.TestCase):
                 async with ClientSession(reader, writer) as session:
                     await session.initialize()
                     tools = (await session.list_tools()).tools
-                    self.assertEqual({t.name for t in tools}, {"list_runbooks", "search_runbooks", "read_runbook"})
+                    self.assertEqual({t.name for t in tools}, {"list_runbooks", "search_runbooks", "read_runbook", "outline_runbook"})
                     for tool in tools:
                         self.assertTrue(tool.annotations.readOnlyHint)
                         self.assertFalse(tool.annotations.destructiveHint)
@@ -28,6 +28,12 @@ class ProtocolTest(unittest.TestCase):
                     page = await session.call_tool("read_runbook", {"id": "incident-handoff", "max_lines": 2})
                     self.assertFalse(page.isError)
                     self.assertEqual(page.structuredContent["next_start_line"], 3)
+                    outline = await session.call_tool("outline_runbook", {"id": "incident-handoff", "max_headings": 1})
+                    self.assertFalse(outline.isError)
+                    self.assertEqual(outline.structuredContent["headings"][0]["line"], 1)
+                    self.assertEqual(outline.structuredContent["next_start_heading"], 2)
+                    invalid_outline = await session.call_tool("outline_runbook", {"id": "../outside"})
+                    self.assertTrue(invalid_outline.isError)
                     bad = await session.call_tool("read_runbook", {"id": "../outside"})
                     self.assertTrue(bad.isError)
         asyncio.run(asyncio.wait_for(exercise(), timeout=30))

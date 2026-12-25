@@ -1,10 +1,16 @@
+<div align="center">
+<img src="assets/runbookquill-banner.svg" alt="RunbookQuill: find the right runbook" width="100%">
+
+[![CI](https://github.com/harsh-h4x/RunbookQuill/actions/workflows/ci.yml/badge.svg)](https://github.com/harsh-h4x/RunbookQuill/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Release](https://img.shields.io/github/v/release/harsh-h4x/RunbookQuill?include_prereleases)](https://github.com/harsh-h4x/RunbookQuill/releases)
+</div>
+
 # RunbookQuill
 
 **Find the right runbook, not another command runner.**
 
 RunbookQuill is an open-source, local, read-only Markdown catalog and MCP server
 for helpdesk, IT operations, SRE, and SOC reference retrieval. It can list approved
-documents, search literal keywords, and return paginated Markdown excerpts with
+documents, search literal keywords, navigate heading outlines, and return paginated Markdown excerpts with
 line numbers and source SHA-256 hashes. It does not execute commands, automate
 responses, scan networks, or modify files.
 
@@ -26,7 +32,7 @@ and install it in a dedicated virtual environment:
 ```sh
 python -m venv .venv
 # Linux/macOS:
-.venv/bin/python -m pip install ./runbookquill-0.1.0-py3-none-any.whl
+.venv/bin/python -m pip install ./runbookquill-0.2.0-py3-none-any.whl
 .venv/bin/runbookquill --version
 ```
 
@@ -52,16 +58,17 @@ check your client's documentation and substitute its absolute venv path).
 ```
 
 The default is a bundled synthetic catalog. Ask your host to call
-`list_runbooks`, then search for `access` or `handoff`, then read the matching ID.
+`list_runbooks`, then search for `access` or `handoff`, then call `outline_runbook` for section line numbers and read the selected section.
 
 | Tool | Inputs | Output |
 |---|---|---|
 | `list_runbooks` | none | approved IDs, titles, lines, byte counts, digests |
 | `search_runbooks` | query; limit 1–20 | ranked literal-term matches and line excerpts |
+| `outline_runbook` | ID; start_heading; max_headings 1–50 | ATX headings, line numbers and pagination |
 | `read_runbook` | ID; start_line; max_lines 1–50 | bounded Markdown page, provenance, next page |
 
-All three tools have MCP read-only, non-destructive, idempotent and closed-world
-annotations. No tool accepts a filesystem path.
+All four tools have MCP read-only, non-destructive, idempotent and closed-world
+annotations. No tool accepts a filesystem path. Outlines cover ATX headings (`#` to `######`) outside fenced code; they are navigation hints, not a full Markdown parser.
 
 ### Administrator-selected documentation (Linux/macOS only)
 
@@ -107,6 +114,7 @@ catalog = Catalog.from_documents({
 })
 print(catalog.list_runbooks())
 print(catalog.search("ticket"))
+print(catalog.outline("onboarding"))
 print(catalog.read("onboarding", start_line=1, max_lines=5))
 ```
 
@@ -128,6 +136,6 @@ python -m build
 
 The project includes a real stdio MCP client integration test, catalog tests,
 and package CI. This is an early preview, not an enterprise-certified product.
-Contributions and reproducible synthetic test cases are welcome.
+Contributions and reproducible synthetic test cases are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), [the publishing setup](docs/PUBLISHING.md), or open a [GitHub Discussion](https://github.com/harsh-h4x/RunbookQuill/discussions).
 
 MIT license · Independent open-source project.

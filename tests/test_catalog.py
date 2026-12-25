@@ -8,6 +8,31 @@ from runbookquill.catalog import MAX_FILE_BYTES, MAX_LINE_BYTES, MAX_PAGE_BYTES
 
 
 class LibraryTests(unittest.TestCase):
+    def test_outline_pages_and_fences(self):
+        data = b"# Top\n```md\n# Not a heading\n```\n## Actual ##\n~~~\n### Ignore\n~~~\n### Last"
+        catalog = Catalog.from_documents({"a.md": data})
+        first = catalog.outline("a", max_headings=2)
+        self.assertEqual(first["headings"], [
+            {"level": 1, "line": 1, "title": "Top"},
+            {"level": 2, "line": 5, "title": "Actual"},
+        ])
+        self.assertEqual(first["next_start_heading"], 3)
+        last = catalog.outline("a", start_heading=3)
+        self.assertEqual(last["headings"], [{"level": 3, "line": 9, "title": "Last"}])
+        self.assertIsNone(last["next_start_heading"])
+
+    def test_outline_empty_and_invalid_inputs(self):
+        catalog = Catalog.from_documents({"a.md": b"Plain text"})
+        self.assertEqual(catalog.outline("a")["headings"], [])
+        for id, start, limit in [("../outside", 1, 1), ("a", 0, 1), ("a", 2, 1), ("a", 1, 51), ("a", True, 1)]:
+            with self.assertRaises(CatalogError):
+                catalog.outline(id, start, limit)
+
+    def test_outline_skips_unclosed_fence_and_bounds_title(self):
+        catalog = Catalog.from_documents({"a.md": ("# " + "a" * 200 + "\n```\n# hidden").encode()})
+        self.assertEqual(catalog.outline("a")["heading_count"], 1)
+        self.assertEqual(len(catalog.outline("a")["headings"][0]["title"]), 120)
+
     def test_demo(self):
         c = Catalog.demo()
         self.assertEqual(len(c.list_runbooks()), 3)

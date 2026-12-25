@@ -16,7 +16,7 @@ READ_ONLY = ToolAnnotations(
 
 
 def create_server(catalog: Catalog) -> FastMCP:
-    """Bind three read-only MCP tools to a preloaded catalog."""
+    """Bind four read-only MCP tools to a preloaded catalog."""
     server = FastMCP(
         "RunbookQuill",
         instructions=(
@@ -41,6 +41,11 @@ def create_server(catalog: Catalog) -> FastMCP:
     def read_runbook(id: str, start_line: int = 1, max_lines: int = 25) -> dict[str, Any]:
         """Read a bounded Markdown page by ID returned by list_runbooks, never a path."""
         return catalog.read(id, start_line, max_lines)
+
+    @server.tool(annotations=READ_ONLY)
+    def outline_runbook(id: str, start_heading: int = 1, max_headings: int = 25) -> dict[str, Any]:
+        """List bounded Markdown headings and line numbers by approved runbook ID."""
+        return catalog.outline(id, start_heading, max_headings)
 
     return server
 

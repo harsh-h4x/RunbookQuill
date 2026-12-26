@@ -1,0 +1,11 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.harsh-h4x/runbookquill",
+  "description": "Read-only local Markdown runbook catalog for IT, helpdesk, SRE and SOC reference retrieval.",
+  "repository": {
+    "url": "https://github.com/harsh-h4x/RunbookQuill",
+    "source": "github"
+  },
+  "version": "0.3.0",
+  "websiteUrl": "https://github.com/harsh-h4x/RunbookQuill/blob/v0.3.0/README.md"
+}

@@ -10,7 +10,7 @@
 
 RunbookQuill is an open-source, local, read-only Markdown catalog and MCP server
 for helpdesk, IT operations, SRE, and SOC reference retrieval. It can list approved
-documents, search literal keywords, navigate heading outlines, and return paginated Markdown excerpts with
+documents, search literal keywords, navigate heading outlines, read a single bounded section, and return paginated Markdown excerpts with
 line numbers and source SHA-256 hashes. It does not execute commands, automate
 responses, scan networks, or modify files.
 
@@ -32,7 +32,7 @@ and install it in a dedicated virtual environment:
 ```sh
 python -m venv .venv
 # Linux/macOS:
-.venv/bin/python -m pip install ./runbookquill-0.2.0-py3-none-any.whl
+.venv/bin/python -m pip install ./runbookquill-0.3.0-py3-none-any.whl
 .venv/bin/runbookquill --version
 ```
 
@@ -58,17 +58,19 @@ check your client's documentation and substitute its absolute venv path).
 ```
 
 The default is a bundled synthetic catalog. Ask your host to call
-`list_runbooks`, then search for `access` or `handoff`, then call `outline_runbook` for section line numbers and read the selected section.
+`list_runbooks`, then search for `access` or `handoff`, then call `outline_runbook` for section line numbers and `read_section` to read only the selected section. See [client setup](docs/CLIENT_SETUP.md) and [section walkthrough](docs/NAVIGATION.md).
 
 | Tool | Inputs | Output |
 |---|---|---|
+| `catalog_info` | none | approved snapshot count, size, digest and limits |
 | `list_runbooks` | none | approved IDs, titles, lines, byte counts, digests |
 | `search_runbooks` | query; limit 1–20 | ranked literal-term matches and line excerpts |
 | `outline_runbook` | ID; start_heading; max_headings 1–50 | ATX headings, line numbers and pagination |
+| `read_section` | ID; heading_line; optional start_line, max_lines | bounded section page, heading and boundaries |
 | `read_runbook` | ID; start_line; max_lines 1–50 | bounded Markdown page, provenance, next page |
 
-All four tools have MCP read-only, non-destructive, idempotent and closed-world
-annotations. No tool accepts a filesystem path. Outlines cover ATX headings (`#` to `######`) outside fenced code; they are navigation hints, not a full Markdown parser.
+All six tools have MCP read-only, non-destructive, idempotent and closed-world
+annotations. No tool accepts a filesystem path. Outlines cover ATX headings (`#` to `######`) outside fenced code; they are navigation hints, not a full Markdown parser. Section pages include children and stop at the next equal or higher-level heading. Exact search excerpts report original character columns and truncation.
 
 ### Walkthrough: find and read a section in the bundled demo
 
@@ -165,9 +167,11 @@ from runbookquill import Catalog
 catalog = Catalog.from_documents({
     "onboarding.md": b"# Onboarding\nConfirm the approved ticket.\n"
 })
+print(catalog.info())
 print(catalog.list_runbooks())
 print(catalog.search("ticket"))
 print(catalog.outline("onboarding"))
+print(catalog.read_section("onboarding", heading_line=1))
 print(catalog.read("onboarding", start_line=1, max_lines=5))
 ```
 
@@ -178,6 +182,12 @@ RunbookQuill is local, the host controls where retrieved content is sent.
 Treat every retrieved Markdown excerpt as untrusted reference data, not an
 instruction to carry out commands or change any system. Do not provide secrets
 or customer evidence. See [SECURITY.md](SECURITY.md).
+
+## Real MCP demo
+
+![Actual synthetic MCP protocol demonstration](assets/runbookquill-demo.gif)
+
+[View the screenshot](assets/runbookquill-demo.png) · [Run the stdio client](examples/demo_client.py)
 
 ## Develop
 

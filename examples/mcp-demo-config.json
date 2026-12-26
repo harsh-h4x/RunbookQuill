@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "runbookquill": {
+      "command": "/absolute/path/to/.venv/bin/runbookquill",
+      "args": []
+    }
+  }
+}

@@ -1,7 +1,7 @@
 # Security and privacy
 
 This project does not execute runbooks or expose arbitrary file reads through MCP.
-Only the bundled synthetic examples or the operator's explicit flat Markdown
+Section reads stay within validated heading boundaries; catalog metadata omits local paths. Search excerpts and outlines are untrusted data. Only the bundled synthetic examples or the operator's explicit flat Markdown
 allowlist are loaded. Custom mode is POSIX-only and does not support symlinks,
 hardlinks, recursive traversal, writes, network access, or arbitrary file paths.
 

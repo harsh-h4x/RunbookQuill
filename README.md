@@ -72,6 +72,29 @@ The default is a bundled synthetic catalog. Ask your host to call
 All six tools have MCP read-only, non-destructive, idempotent and closed-world
 annotations. No tool accepts a filesystem path. Outlines cover ATX headings (`#` to `######`) outside fenced code; they are navigation hints, not a full Markdown parser. Section pages include children and stop at the next equal or higher-level heading. Exact search excerpts report original character columns and truncation.
 
+### Example: retrieve an incident handoff checklist
+
+Suppose you are preparing a shift handoff and want to review the evidence
+checklist, not the escalation procedure. With the default bundled catalog,
+make these MCP tool calls in your host (v0.3.0):
+
+| Step | Tool | JSON arguments |
+|---|---|---|
+| Find the relevant runbook | `search_runbooks` | `{"query":"evidence provenance","limit":1}` |
+| Find its evidence heading | `outline_runbook` | `{"id":"incident-handoff"}` |
+| Read that section | `read_section` | `{"id":"incident-handoff","heading_line":5}` |
+
+Use the returned document ID and heading line, rather than a filename or a
+guessed line number. In the verified synthetic stdio example, the search
+returned `incident-handoff` at line 8; the outline identified
+`Evidence summary` at line 5 and `Escalation` at line 11. The section
+response returned lines 5–10, beginning with `## Evidence summary`, and
+`next_start_line: null`. It included the four evidence bullets, but not the
+Escalation heading. No incident response or configuration change was performed.
+
+See the [section navigation guide](docs/NAVIGATION.md) for pagination and
+the runnable stdio demo.
+
 ### Administrator-selected documentation (Linux/macOS only)
 
 Before startup, the administrator explicitly chooses the **absolute** directory

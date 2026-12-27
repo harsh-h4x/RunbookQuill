@@ -8,13 +8,7 @@
 
 <!-- mcp-name: io.github.harsh-h4x/runbookquill -->
 
-**Find the right runbook, not another command runner.**
-
-RunbookQuill is an open-source, local, read-only Markdown catalog and MCP server
-for helpdesk, IT operations, SRE, and SOC reference retrieval. It can list approved
-documents, search literal keywords, navigate heading outlines, read a single bounded section, and return paginated Markdown excerpts with
-line numbers and source SHA-256 hashes. It does not execute commands, automate
-responses, scan networks, or modify files.
+A local, read-only Markdown catalog and MCP server for IT operations, helpdesk, SRE and SOC teams. Search approved runbooks, inspect heading outlines and retrieve bounded sections or paginated excerpts with line numbers and SHA-256 source hashes. It does not execute commands, automate responses, scan networks or modify files.
 
 ## Why
 

@@ -22,6 +22,17 @@ jobs:
       - run: python -m pip install . build
       - run: python -m unittest discover -s tests -v
       - run: python -m build
+      - name: Verify distribution and installed MCP example
+        shell: bash
+        run: |
+          python -m pip install twine
+          python -m twine check dist/*
+          python -m pip install --force-reinstall --no-deps dist/runbookquill-0.3.1-py3-none-any.whl
+          runbookquill --version
+          mkdir -p "$RUNNER_TEMP/runbookquill-consumer"
+          cp examples/demo_client.py "$RUNNER_TEMP/runbookquill-consumer/"
+          cd "$RUNNER_TEMP/runbookquill-consumer"
+          python demo_client.py
       - uses: actions/upload-artifact@v4
         with:
           name: runbookquill-${{ matrix.os }}-py${{ matrix.python }}

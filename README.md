@@ -1,7 +1,7 @@
 <div align="center">
 <img src="assets/runbookquill-banner.svg" alt="RunbookQuill: find the right runbook" width="100%">
 
-[![CI](https://github.com/harsh-h4x/RunbookQuill/actions/workflows/ci.yml/badge.svg)](https://github.com/harsh-h4x/RunbookQuill/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Release](https://img.shields.io/github/v/release/harsh-h4x/RunbookQuill?include_prereleases)](https://github.com/harsh-h4x/RunbookQuill/releases)
+[![CI](https://github.com/harsh-h4x/RunbookQuill/actions/workflows/ci.yml/badge.svg)](https://github.com/harsh-h4x/RunbookQuill/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Release](https://img.shields.io/github/v/release/harsh-h4x/RunbookQuill?include_prereleases)](https://github.com/harsh-h4x/RunbookQuill/releases) [![M8ven verification status](https://m8ven.ai/badge/mcp/harsh-h4x/runbookquill?variant=verified)](https://m8ven.ai/mcp/harsh-h4x/runbookquill?s=readme)
 </div>
 
 # RunbookQuill
